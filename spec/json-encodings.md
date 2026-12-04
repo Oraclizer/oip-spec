@@ -1,6 +1,6 @@
 # OIP v0.6 JSON encodings
 
-This document is part of OIP v0.6.0. [Conformance scope](conformance.md) defines the requirement key words.
+This document is part of OIP v0.6.2. [Conformance scope](conformance.md) defines the requirement key words.
 
 Two groups of bytes in OIP v0.6 are JSON text. The governance blobs `endpoint_contexts_json` and `session_bindings_json` are wire bytes of the protocol core, and [operations](operations.md#blob-types) gives their shapes. The reference profile also signs or hashes JSON text for its tokens, policy bindings, authorizations and source attestations.
 
@@ -27,7 +27,8 @@ Each reference signing input is an ASCII domain string, one NUL byte, and the JS
 | `oip/reference-session/v1` | Session claims: `profile`, `epoch`, `identity`, `session`, `issuer`, `grants_sha256`, `issued_seconds`, `expires_seconds` | Session token signed by the configured session issuer |
 | `oip/reference-session-grants/v1` | The configured grants of the session | Digest carried in `grants_sha256` |
 | `oip/reference-maintenance/v1` | Maintenance claims: `role`, `profile`, `epoch`, `principal`, `issuer`, `issued_seconds`, `expires_seconds` | Maintenance token signed by the configured maintenance issuer |
-| `oip/reference-authority-policy/v1` | The authority configuration record | Digest bound into the retained image as the policy fingerprint |
+| `oip/reference-authority-policy/v1` | The authority configuration record | Digest bound into the retained image as the policy fingerprint when no threshold group is configured |
+| `oip/reference-threshold-policy/v1` | Tuple of the authority policy digest and the configured threshold groups | Digest bound into the retained image as the policy fingerprint when threshold groups are configured |
 | `oip/reference-ordered-maintenance/v1` | Maintenance request: `profile`, `principal`, `cut`, `selection`, `action` | Signed ordered maintenance action |
 | `oip/reference-successor-ready/v1` | Tuple of recovery profile, current binding, next policy fingerprint and endpoint contexts | Readiness signature of the next key before a handover is selected |
 | `oip/reference-handover-consent/v1` | Tuple of recovery profile, current binding, next binding, role, identity and handover proposal | Consent of the current owner or of the successor |

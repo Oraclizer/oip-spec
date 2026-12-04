@@ -36,7 +36,7 @@ For format 1 and claim kind 1, the signed bytes consist of ASCII `OIP`, NUL, ASC
 
 The receiver MUST verify every supplied signature over the same statement bytes, with the current registered keys and strict Ed25519 verification. Signers and their registered public keys MUST be distinct and meet the registered nonzero quorum. The receiver MUST compare the statement deployment to the Core deployment, and its asset, origin domain, origin epoch, origin event, source position, commitment and predecessor to the matching request values. A predecessor presence byte of `0` denotes a snapshot. The request envelope separately signs the receiver's target, call identity, signed cut, mode and complete proof blob.
 
-A reference source signer obtains the attested commitment, position, origin event and any predecessor from the current authenticated selected source record. Signers must read the exact same selected record to supply signatures for a quorum. Reopening the selected source retains its monotone positions and authenticated predecessor information. Authenticated storage and the truth of the source's external observations are supplier conditions.
+A reference source signer obtains the attested commitment, position, origin event and any predecessor from the current authenticated selected source record. A quorum forms only when its signers read the exact same selected record. Reopening the selected source retains its monotone positions and authenticated predecessor information. Authenticated storage and the truth of the source's external observations are supplier conditions.
 
 ## Current observation
 
