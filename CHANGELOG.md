@@ -5,6 +5,19 @@ Changes that matter to implementers are recorded here in the format of
 specification versions. The Rust crate and the Go module are not published
 as packages.
 
+## [Unreleased]
+
+### Fixed
+
+- The JSON encoding table lists the `oip/reference-threshold-policy/v1`
+  digest, which replaces the authority policy fingerprint when threshold
+  groups are configured, and the identity rules include threshold groups in
+  the bound policy.
+- The threshold envelope rules state the registered quorum and the
+  registration that a host supplies again after opening or transferring a
+  selected authority as requirements, and name a missing current group
+  consistently.
+
 ## [0.6.2] - 2026-11-11
 
 ### Added
@@ -111,6 +124,7 @@ release.
 - A message with an unsupported version receives `UNSUPPORTED_VERSION`, also
   when it carries fields that this version does not define.
 
+[Unreleased]: https://github.com/Oraclizer/oip-spec/compare/v0.6.2...HEAD
 [0.6.2]: https://github.com/Oraclizer/oip-spec/releases/tag/v0.6.2
 [0.6.1]: https://github.com/Oraclizer/oip-spec/releases/tag/v0.6.1
 [0.6.0]: https://github.com/Oraclizer/oip-spec/releases/tag/v0.6.0

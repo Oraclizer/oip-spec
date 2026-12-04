@@ -1,6 +1,6 @@
 # OIP v0.6 identity and ownership handover
 
-This document is part of OIP v0.6.0. [Conformance scope](conformance.md) defines the requirement key words.
+This document is part of OIP v0.6.2. [Conformance scope](conformance.md) defines the requirement key words.
 
 ## Caller and endpoint
 
@@ -13,7 +13,7 @@ This document is part of OIP v0.6.0. [Conformance scope](conformance.md) defines
 
 The trusted host issues session and maintenance tokens only for registrations in the current configured policy. An independent attachment issuer signs the actual configured witness context. These role-specific issuers stay in host custody. The reference profile uses signed session tokens from its configured issuer. The token binds the registered identity, domain, OCID and RAI, session, epoch, exact configured grants and validity window. The current authority consumes the token's exact session and the canonical signed packet. The final verifier decodes that same packet and checks the decoded call or read, target and scope. An independent signature credential cannot replace it. Journal grants expose the caller's own namespace.
 
-The authority's retained image binds a digest of its configured public keys, key identifiers, peer and issuer registrations, grants and wire settings at the selected epoch. Reopening at that epoch requires the same policy. A reference genesis records that policy as part of its authenticated image. Older images in profiles with no policy binding preserve their canonical bytes. Maintenance uses its own configured issuer and signed role. Attachment, genesis and repair each use separate Ed25519 keys and signing purposes.
+The authority's retained image binds a digest of its configured public keys, key identifiers, peer and issuer registrations, threshold groups, grants and wire settings at the selected epoch. Reopening at that epoch requires the same policy. A reference genesis records that policy as part of its authenticated image. Older images in profiles with no policy binding preserve their canonical bytes. Maintenance uses its own configured issuer and signed role. Attachment, genesis and repair each use separate Ed25519 keys and signing purposes.
 
 The authority's current local response key matches the negotiated local key. Response UUIDs bind the exact original and result and the current issuance context. The response signer uses the v0.6 envelope signing domain. Exact re-resolution of a retained receipt preserves the outcome and commit reference. Current authority revocation also applies to receipt access.
 
