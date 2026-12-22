@@ -152,9 +152,8 @@ it with UNSUPPORTED_VERSION.
 
 - English only, including comments and test names.
 - One logical change per pull request.
-- Branch names describe the change (`test/unknown-version-vector`), not the
-  tool or person that produced it.
-- Do not add trailers or generated-by attribution for authoring tools.
+- Branch names describe the change, for example `test/unknown-version-vector`.
+- You are responsible for every line that you submit, whatever tools you used.
 
 ## Pull request requirements
 

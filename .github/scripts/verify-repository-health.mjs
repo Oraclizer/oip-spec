@@ -6,10 +6,9 @@
 // Usage: node .github/scripts/verify-repository-health.mjs [--visibility public|private]
 //
 // Without --visibility the public rules apply. Under the private rules, the
-// known findings in pendingFindings and the publication marker are reported as
-// notices, and every workflow job must be skipped on a private repository.
-// Under the public rules those findings fail, and the Dependabot configuration
-// is required.
+// publication marker is reported as a notice, and every workflow job must be
+// skipped on a private repository. Under the public rules the marker fails, and
+// the Dependabot configuration is required.
 
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -84,20 +83,7 @@ const textExtensions = new Set([
   ".sha256", ".sum", ".svg", ".toml", ".tsv", ".txt", ".yaml", ".yml",
 ]);
 const textNames = new Set(["CODEOWNERS", "LICENSE", "NOTICE", ".gitattributes", ".gitignore"]);
-// Lock files and checksum lists hold encoded digests, not prose.
-const digestFiles = /(?:^|\/)(?:Cargo\.lock|go\.sum)$|\.sha256$/;
 
-// Labels of the private development process. Public text uses descriptive names.
-const internalLabelPatterns = [
-  /(?<![A-Za-z])round[-_ ]?\d+/i,
-  /(?<![A-Za-z0-9])R\d{3}(?!\d)/,
-  /\b(?:M[1-9]\d*|G[1-9]\d*|FV\d+)\b/,
-  /(?:^|[^A-Za-z0-9])(?:FV|RL)[-_]\d+(?!\d)/i,
-  /\bMain\d+\b/,
-  /\b(?:EC|P)0\d{2}\b/,
-  /\bPHASE[-_ ]?\d+/,
-];
-const toolNamePattern = /\b(?:codex|claude|anthropic|openai|chatgpt|copilot)\b|\bgpt-\d/i;
 const markerNames = new Set(["PROOF-LINK-PENDING"]);
 const placeholderPattern = /\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-PENDING\b|\bPENDING_[A-Z0-9_]+\b|\bTBD\b/g;
 const localPathPattern = /\b[A-Za-z]:\\Users\\|\/Users\/[^/\s]+\/|\/home\/[^/\s]+\//;
@@ -105,12 +91,6 @@ const credentialPattern =
   /-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{36,}\b|\bAKIA[0-9A-Z]{16}\b/;
 const char = (code) => String.fromCodePoint(code);
 const hangulPattern = new RegExp(`[${char(0x1100)}-${char(0x11ff)}${char(0x3130)}-${char(0x318f)}${char(0xac00)}-${char(0xd7af)}]`);
-
-// Known internal labels in test fixture names and ignore reasons. Each entry
-// is a file and the SHA-256 of one of its lines, so this list does not repeat
-// the labels.
-const pendingFindings = new Map();
-const pendingSeen = new Set();
 
 // One deliberate unknown-output token in a negative parser test. Only the
 // exact file bytes, line number, line bytes and matched token qualify. The
@@ -167,12 +147,6 @@ for (const path of required) {
 }
 
 for (const path of files) {
-  for (const segment of path.split("/")) {
-    if (internalLabelPatterns.some((pattern) => pattern.test(segment))) {
-      failures.push(`internal label in path: ${path}`);
-      break;
-    }
-  }
   const extension = extname(path).toLowerCase();
   if (!textExtensions.has(extension) && !textNames.has(basename(path))) continue;
 
@@ -202,7 +176,6 @@ for (const path of files) {
     if (scannerFiles.has(path)) continue;
     if (localPathPattern.test(line)) failures.push(`local absolute path: ${where}`);
     if (credentialPattern.test(line)) failures.push(`possible credential: ${where}`);
-    if (toolNamePattern.test(line)) failures.push(`AI tool name: ${where}`);
     for (const match of line.matchAll(placeholderPattern)) {
       if (placeholderFixtureFileMatches
           && index + 1 === placeholderFixture.lineNumber
@@ -214,16 +187,6 @@ for (const path of files) {
       if (!markerNames.has(match[0])) failures.push(`placeholder ${match[0]}: ${where}`);
       else (strict ? failures : notices).push(`publication marker ${match[0]}: ${where}`);
     }
-    if (digestFiles.test(path)) continue;
-    const label = internalLabelPatterns.map((pattern) => line.match(pattern)).find(Boolean);
-    if (!label) continue;
-    const digest = sha256(line);
-    if (pendingFindings.get(path)?.has(digest)) {
-      pendingSeen.add(`${path} ${digest}`);
-      (strict ? failures : notices).push(`known internal label awaiting a source change: ${where}`);
-    } else {
-      failures.push(`internal label ${label[0]}: ${where}`);
-    }
   }
 }
 
@@ -231,17 +194,6 @@ for (const [path, fixture] of placeholderFixtureExceptions) {
   if (placeholderFixtureSeen.get(path) !== 1) {
     failures.push(`stale negative-fixture placeholder exception: ${path}:${fixture.lineNumber}`);
   }
-}
-
-for (const [path, digests] of pendingFindings) {
-  for (const digest of digests) {
-    if (!pendingSeen.has(`${path} ${digest}`)) {
-      notices.push(`pending entry no longer matches and can be removed: ${path} ${digest.slice(0, 12)}`);
-    }
-  }
-}
-if (strict && pendingFindings.size > 0) {
-  failures.push("pendingFindings must be empty when the public rules apply");
 }
 
 // Vector checksum lists: '<sha256>  <file>' relative to the list's directory.
