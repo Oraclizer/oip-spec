@@ -28,6 +28,6 @@ why this is the smallest complete change.
 
 - [ ] No credentials, personal data, private paths, raw logs or restricted
       material.
-- [ ] No trailers or generated-by attribution for authoring tools.
+- [ ] I am responsible for every line of this change, whatever tools I used.
 - [ ] I have the right to submit this contribution, and I submit it under
       the Apache License 2.0 as described in CONTRIBUTING.md.
