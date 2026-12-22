@@ -9,7 +9,7 @@
 
   [![Tests](https://github.com/Oraclizer/oip-spec/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Oraclizer/oip-spec/actions/workflows/tests.yml)
   [![Repository health](https://github.com/Oraclizer/oip-spec/actions/workflows/repository-health.yml/badge.svg?branch=main)](https://github.com/Oraclizer/oip-spec/actions/workflows/repository-health.yml)
-  [![Formal models](https://img.shields.io/github/actions/workflow/status/Oraclizer/formal-verification/proofs.yml?branch=main&label=formal%20models)](https://github.com/Oraclizer/formal-verification/actions/workflows/proofs.yml)
+  [![Formal models](https://img.shields.io/github/actions/workflow/status/Oraclizer/formal-verification/proofs.yml?branch=main&event=push&label=formal%20models)](https://github.com/Oraclizer/formal-verification/actions/workflows/proofs.yml)
   [![Rust](https://img.shields.io/badge/rust-1.96.1-b7410e.svg)](https://github.com/Oraclizer/oip-spec/actions/workflows/tests.yml)
   [![Go](https://img.shields.io/badge/go-1.25.5-00add8.svg)](https://github.com/Oraclizer/oip-spec/actions/workflows/tests.yml)
   [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
