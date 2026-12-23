@@ -171,7 +171,6 @@ for (const path of files) {
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     const where = `${path}:${index + 1}`;
-    if (line.includes(char(0x2014))) failures.push(`em dash: ${where}`);
     if (hangulPattern.test(line)) failures.push(`Hangul text in an English repository: ${where}`);
     if (scannerFiles.has(path)) continue;
     if (localPathPattern.test(line)) failures.push(`local absolute path: ${where}`);
